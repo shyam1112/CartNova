@@ -1,31 +1,112 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FAQS } from '../data/content'
 import { FORMSPREE_ENDPOINT, PROJECT_TYPES, BUDGETS } from '../data/config'
+import { useLocale } from '../i18n/LocaleContext'
 import useReveal from '../hooks/useReveal'
 import useSeo from '../hooks/useSeo'
 import './Contact.css'
 
-const initialForm = {
-  name: '',
-  email: '',
-  company: '',
-  projectType: PROJECT_TYPES[0],
-  budget: BUDGETS[0],
-  message: '',
+const COPY = {
+  en: {
+    seoTitle: 'Contact Us — Get a Free Shopify Consultation',
+    seoDescription:
+      'Get in touch with Cartnova for a free consultation on your Shopify development, migration, or custom app project.',
+    eyebrow: 'Contact',
+    title: "Let's talk about your Shopify project",
+    subtitle: "Share a few details and we'll get back to you within one business day with next steps.",
+    infoTitle: 'Get in touch',
+    infoText:
+      "Whether you need a full Shopify Plus build, a custom app, or help migrating your store, tell us about it and we'll follow up with a scoped plan.",
+    reachLabel: 'How to reach us',
+    reachValue: "Fill out the form — we'll reply straight to your email",
+    availabilityLabel: 'Availability',
+    availabilityValue: 'Mon–Sat, 9am–7pm IST',
+    responseLabel: 'Response time',
+    responseValue: 'Within 1 business day',
+    successTitle: 'Message sent',
+    successText: "Thanks for reaching out — we'll reply to your email within one business day.",
+    nameLabel: 'Name',
+    namePlaceholder: 'Jane Doe',
+    emailLabel: 'Email',
+    emailPlaceholder: 'jane@company.com',
+    companyLabel: 'Company (optional)',
+    companyPlaceholder: 'Company name',
+    projectTypeLabel: 'Project type',
+    budgetLabel: 'Budget',
+    messageLabel: 'Project details',
+    messagePlaceholder: 'Tell us about your store, timeline, and goals...',
+    sending: 'Sending...',
+    send: 'Send Message',
+    genericError: 'Something went wrong sending your message. Please wait a moment and try again.',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Common questions',
+  },
+  no: {
+    seoTitle: 'Kontakt oss — Få en gratis Shopify-konsultasjon',
+    seoDescription:
+      'Ta kontakt med Cartnova for en gratis konsultasjon om ditt Shopify-utviklings-, migrerings- eller apputviklingsprosjekt.',
+    eyebrow: 'Kontakt',
+    title: 'La oss snakke om Shopify-prosjektet ditt',
+    subtitle: 'Del noen detaljer, så tar vi kontakt med neste steg innen én virkedag.',
+    infoTitle: 'Ta kontakt',
+    infoText:
+      'Enten du trenger en komplett Shopify Plus-løsning, en skreddersydd app eller hjelp til å migrere butikken din — fortell oss om det, så følger vi opp med en konkret plan.',
+    reachLabel: 'Slik når du oss',
+    reachValue: 'Fyll ut skjemaet — vi svarer direkte til e-posten din',
+    availabilityLabel: 'Tilgjengelighet',
+    availabilityValue: 'Man–lør, 9–19 (IST)',
+    responseLabel: 'Svartid',
+    responseValue: 'Innen 1 virkedag',
+    successTitle: 'Melding sendt',
+    successText: 'Takk for at du tok kontakt — vi svarer på e-posten din innen én virkedag.',
+    nameLabel: 'Navn',
+    namePlaceholder: 'Kari Nordmann',
+    emailLabel: 'E-post',
+    emailPlaceholder: 'kari@bedrift.no',
+    companyLabel: 'Bedrift (valgfritt)',
+    companyPlaceholder: 'Bedriftsnavn',
+    projectTypeLabel: 'Prosjekttype',
+    budgetLabel: 'Budsjett',
+    messageLabel: 'Prosjektdetaljer',
+    messagePlaceholder: 'Fortell oss om butikken din, tidslinje og mål...',
+    sending: 'Sender...',
+    send: 'Send melding',
+    genericError: 'Noe gikk galt under sending av meldingen. Vennligst vent litt og prøv igjen.',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Vanlige spørsmål',
+  },
 }
 
 export default function Contact() {
+  const { locale } = useLocale()
+  const copy = COPY[locale]
+  const projectTypes = PROJECT_TYPES[locale]
+  const budgets = BUDGETS[locale]
+  const faqs = FAQS[locale]
+
   useSeo({
-    title: 'Contact Us — Get a Free Shopify Consultation',
-    description:
-      'Get in touch with Cartnova for a free consultation on your Shopify development, migration, or custom app project.',
+    title: copy.seoTitle,
+    description: copy.seoDescription,
     path: '/contact',
+    locale,
   })
-  const [form, setForm] = useState(initialForm)
+
+  const [form, setForm] = useState(() => ({
+    name: '',
+    email: '',
+    company: '',
+    projectType: projectTypes[0],
+    budget: budgets[0],
+    message: '',
+  }))
   const [status, setStatus] = useState('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [formRef, formVisible] = useReveal()
   const [faqRef, faqVisible] = useReveal()
+
+  useEffect(() => {
+    setForm((f) => ({ ...f, projectType: projectTypes[0], budget: budgets[0] }))
+  }, [locale])
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
 
@@ -42,15 +123,15 @@ export default function Contact() {
 
       if (res.ok) {
         setStatus('success')
-        setForm(initialForm)
+        setForm({ name: '', email: '', company: '', projectType: projectTypes[0], budget: budgets[0], message: '' })
       } else {
         const data = await res.json().catch(() => null)
         const message = data?.errors?.map((err) => err.message).join(', ')
-        setErrorMessage(message || 'Something went wrong sending your message. Please wait a moment and try again.')
+        setErrorMessage(message || copy.genericError)
         setStatus('error')
       }
     } catch {
-      setErrorMessage('Something went wrong sending your message. Please wait a moment and try again.')
+      setErrorMessage(copy.genericError)
       setStatus('error')
     }
   }
@@ -61,83 +142,80 @@ export default function Contact() {
         <div className="glow-blob page-hero__glow" />
         <div className="page-hero__grid" />
         <div className="container page-hero__inner">
-          <span className="eyebrow">Contact</span>
-          <h1>Let's talk about your Shopify project</h1>
-          <p>Share a few details and we'll get back to you within one business day with next steps.</p>
+          <span className="eyebrow">{copy.eyebrow}</span>
+          <h1>{copy.title}</h1>
+          <p>{copy.subtitle}</p>
         </div>
       </section>
 
       <section ref={formRef} className={`section contact-section reveal ${formVisible ? 'reveal-visible' : ''}`}>
         <div className="container contact-grid">
           <div className="contact-info">
-            <h2>Get in touch</h2>
-            <p>
-              Whether you need a full Shopify Plus build, a custom app, or help migrating your store,
-              tell us about it and we'll follow up with a scoped plan.
-            </p>
+            <h2>{copy.infoTitle}</h2>
+            <p>{copy.infoText}</p>
 
             <div className="contact-info__item">
-              <span className="contact-info__label">How to reach us</span>
-              <span>Fill out the form — we'll reply straight to your email</span>
+              <span className="contact-info__label">{copy.reachLabel}</span>
+              <span>{copy.reachValue}</span>
             </div>
             <div className="contact-info__item">
-              <span className="contact-info__label">Availability</span>
-              <span>Mon–Sat, 9am–7pm IST</span>
+              <span className="contact-info__label">{copy.availabilityLabel}</span>
+              <span>{copy.availabilityValue}</span>
             </div>
             <div className="contact-info__item">
-              <span className="contact-info__label">Response time</span>
-              <span>Within 1 business day</span>
+              <span className="contact-info__label">{copy.responseLabel}</span>
+              <span>{copy.responseValue}</span>
             </div>
           </div>
 
           <form className="contact-form card" onSubmit={handleSubmit}>
             {status === 'success' ? (
               <div className="contact-form__success">
-                <h3>Message sent</h3>
-                <p>Thanks for reaching out — we'll reply to your email within one business day.</p>
+                <h3>{copy.successTitle}</h3>
+                <p>{copy.successText}</p>
               </div>
             ) : (
               <>
                 <div className="contact-form__row">
                   <label>
-                    Name
+                    {copy.nameLabel}
                     <input
                       type="text"
                       name="name"
                       required
                       value={form.name}
                       onChange={update('name')}
-                      placeholder="Jane Doe"
+                      placeholder={copy.namePlaceholder}
                     />
                   </label>
                   <label>
-                    Email
+                    {copy.emailLabel}
                     <input
                       type="email"
                       name="email"
                       required
                       value={form.email}
                       onChange={update('email')}
-                      placeholder="jane@company.com"
+                      placeholder={copy.emailPlaceholder}
                     />
                   </label>
                 </div>
 
                 <div className="contact-form__row">
                   <label>
-                    Company (optional)
+                    {copy.companyLabel}
                     <input
                       type="text"
                       name="company"
                       value={form.company}
                       onChange={update('company')}
-                      placeholder="Company name"
+                      placeholder={copy.companyPlaceholder}
                     />
                   </label>
                   <label>
-                    Project type
+                    {copy.projectTypeLabel}
                     <select name="projectType" value={form.projectType} onChange={update('projectType')}>
-                      {PROJECT_TYPES.map((t) => (
+                      {projectTypes.map((t) => (
                         <option key={t} value={t}>
                           {t}
                         </option>
@@ -147,9 +225,9 @@ export default function Contact() {
                 </div>
 
                 <label>
-                  Budget
+                  {copy.budgetLabel}
                   <select name="budget" value={form.budget} onChange={update('budget')}>
-                    {BUDGETS.map((b) => (
+                    {budgets.map((b) => (
                       <option key={b} value={b}>
                         {b}
                       </option>
@@ -158,21 +236,21 @@ export default function Contact() {
                 </label>
 
                 <label>
-                  Project details
+                  {copy.messageLabel}
                   <textarea
                     name="message"
                     required
                     rows={5}
                     value={form.message}
                     onChange={update('message')}
-                    placeholder="Tell us about your store, timeline, and goals..."
+                    placeholder={copy.messagePlaceholder}
                   />
                 </label>
 
                 <input type="text" name="_gotcha" className="contact-form__honeypot" tabIndex="-1" autoComplete="off" />
 
                 <button type="submit" className="btn btn-primary btn-lg" disabled={status === 'submitting'}>
-                  {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                  {status === 'submitting' ? copy.sending : copy.send}
                 </button>
 
                 {status === 'error' && <p className="contact-form__error">{errorMessage}</p>}
@@ -185,11 +263,11 @@ export default function Contact() {
       <section ref={faqRef} className={`section section--tight faq reveal ${faqVisible ? 'reveal-visible' : ''}`}>
         <div className="container">
           <div className="section-head">
-            <span className="eyebrow">FAQ</span>
-            <h2>Common questions</h2>
+            <span className="eyebrow">{copy.faqEyebrow}</span>
+            <h2>{copy.faqTitle}</h2>
           </div>
           <div className={`faq-list stagger ${faqVisible ? 'reveal-visible' : ''}`}>
-            {FAQS.map((f) => (
+            {faqs.map((f) => (
               <details key={f.q} className="faq-item card">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>

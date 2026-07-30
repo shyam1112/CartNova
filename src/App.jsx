@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import InquiryModal from './components/InquiryModal'
+import PromoBanner from './components/PromoBanner'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Portfolio from './pages/Portfolio'
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <PromoBanner />
       <Navbar />
       <main>
         <Routes>

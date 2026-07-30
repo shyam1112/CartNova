@@ -1,23 +1,75 @@
 import { useEffect, useState } from 'react'
 import { FORMSPREE_ENDPOINT, PROJECT_TYPES } from '../data/config'
+import { useLocale } from '../i18n/LocaleContext'
 import './InquiryModal.css'
 
 const SESSION_KEY = 'cartnova-inquiry-seen'
 const AUTO_OPEN_DELAY = 5000
 
-const initialForm = {
-  name: '',
-  email: '',
-  phone: '',
-  projectType: PROJECT_TYPES[0],
-  message: '',
+const COPY = {
+  en: {
+    fab: 'Get a Free Quote',
+    close: 'Close',
+    successTitle: 'Inquiry received',
+    successText: "Thanks for reaching out — we'll reply to your email within one business day.",
+    eyebrow: 'Free Consultation',
+    title: 'Tell us about your Shopify project',
+    subtitle: "Share a few quick details — we'll follow up with next steps within one business day.",
+    nameLabel: 'Name',
+    namePlaceholder: 'Jane Doe',
+    emailLabel: 'Email',
+    emailPlaceholder: 'jane@company.com',
+    phoneLabel: 'Phone (optional)',
+    phonePlaceholder: '+1 555 000 0000',
+    projectTypeLabel: 'Project type',
+    messageLabel: 'What are you looking to build? (optional)',
+    messagePlaceholder: 'A quick note on your store and goals...',
+    sending: 'Sending...',
+    send: 'Send Inquiry',
+    genericError: 'Something went wrong sending your inquiry. Please wait a moment and try again.',
+  },
+  no: {
+    fab: 'Få et gratis tilbud',
+    close: 'Lukk',
+    successTitle: 'Forespørsel mottatt',
+    successText: 'Takk for at du tok kontakt — vi svarer på e-posten din innen én virkedag.',
+    eyebrow: 'Gratis konsultasjon',
+    title: 'Fortell oss om Shopify-prosjektet ditt',
+    subtitle: 'Del noen raske detaljer — vi følger opp med neste steg innen én virkedag.',
+    nameLabel: 'Navn',
+    namePlaceholder: 'Kari Nordmann',
+    emailLabel: 'E-post',
+    emailPlaceholder: 'kari@bedrift.no',
+    phoneLabel: 'Telefon (valgfritt)',
+    phonePlaceholder: '+47 400 00 000',
+    projectTypeLabel: 'Prosjekttype',
+    messageLabel: 'Hva ønsker du å bygge? (valgfritt)',
+    messagePlaceholder: 'En kort beskrivelse av butikken og målene dine...',
+    sending: 'Sender...',
+    send: 'Send forespørsel',
+    genericError: 'Noe gikk galt under sending av forespørselen. Vennligst vent litt og prøv igjen.',
+  },
 }
 
 export default function InquiryModal() {
+  const { locale } = useLocale()
+  const copy = COPY[locale]
+  const projectTypes = PROJECT_TYPES[locale]
+
   const [open, setOpen] = useState(false)
-  const [form, setForm] = useState(initialForm)
+  const [form, setForm] = useState(() => ({
+    name: '',
+    email: '',
+    phone: '',
+    projectType: projectTypes[0],
+    message: '',
+  }))
   const [status, setStatus] = useState('idle')
   const [errorMessage, setErrorMessage] = useState('')
+
+  useEffect(() => {
+    setForm((f) => ({ ...f, projectType: projectTypes[0] }))
+  }, [locale])
 
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY)) return undefined
@@ -60,15 +112,15 @@ export default function InquiryModal() {
 
       if (res.ok) {
         setStatus('success')
-        setForm(initialForm)
+        setForm({ name: '', email: '', phone: '', projectType: projectTypes[0], message: '' })
       } else {
         const data = await res.json().catch(() => null)
         const message = data?.errors?.map((err) => err.message).join(', ')
-        setErrorMessage(message || 'Something went wrong sending your inquiry. Please wait a moment and try again.')
+        setErrorMessage(message || copy.genericError)
         setStatus('error')
       }
     } catch {
-      setErrorMessage('Something went wrong sending your inquiry. Please wait a moment and try again.')
+      setErrorMessage(copy.genericError)
       setStatus('error')
     }
   }
@@ -83,75 +135,73 @@ export default function InquiryModal() {
       {!open && (
         <button type="button" className="inquiry-fab" onClick={openModal}>
           <span className="inquiry-fab__dot" />
-          Get a Free Quote
+          {copy.fab}
         </button>
       )}
 
       {open && (
         <div className="inquiry-overlay" onClick={() => setOpen(false)}>
           <div className="inquiry-modal card" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="inquiry-modal__close" aria-label="Close" onClick={() => setOpen(false)}>
+            <button type="button" className="inquiry-modal__close" aria-label={copy.close} onClick={() => setOpen(false)}>
               ×
             </button>
 
             {status === 'success' ? (
               <div className="inquiry-modal__success">
                 <div className="inquiry-modal__success-icon">✓</div>
-                <h3>Inquiry received</h3>
-                <p>Thanks for reaching out — we'll reply to your email within one business day.</p>
+                <h3>{copy.successTitle}</h3>
+                <p>{copy.successText}</p>
                 <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>
-                  Close
+                  {copy.close}
                 </button>
               </div>
             ) : (
               <>
-                <span className="eyebrow">Free Consultation</span>
-                <h3>Tell us about your Shopify project</h3>
-                <p className="inquiry-modal__subtitle">
-                  Share a few quick details — we'll follow up with next steps within one business day.
-                </p>
+                <span className="eyebrow">{copy.eyebrow}</span>
+                <h3>{copy.title}</h3>
+                <p className="inquiry-modal__subtitle">{copy.subtitle}</p>
 
                 <form onSubmit={handleSubmit} className="inquiry-form">
                   <div className="inquiry-form__row">
                     <label>
-                      Name
+                      {copy.nameLabel}
                       <input
                         type="text"
                         name="name"
                         required
                         value={form.name}
                         onChange={update('name')}
-                        placeholder="Jane Doe"
+                        placeholder={copy.namePlaceholder}
                       />
                     </label>
                     <label>
-                      Email
+                      {copy.emailLabel}
                       <input
                         type="email"
                         name="email"
                         required
                         value={form.email}
                         onChange={update('email')}
-                        placeholder="jane@company.com"
+                        placeholder={copy.emailPlaceholder}
                       />
                     </label>
                   </div>
 
                   <div className="inquiry-form__row">
                     <label>
-                      Phone (optional)
+                      {copy.phoneLabel}
                       <input
                         type="tel"
                         name="phone"
                         value={form.phone}
                         onChange={update('phone')}
-                        placeholder="+1 555 000 0000"
+                        placeholder={copy.phonePlaceholder}
                       />
                     </label>
                     <label>
-                      Project type
+                      {copy.projectTypeLabel}
                       <select name="projectType" value={form.projectType} onChange={update('projectType')}>
-                        {PROJECT_TYPES.map((t) => (
+                        {projectTypes.map((t) => (
                           <option key={t} value={t}>
                             {t}
                           </option>
@@ -161,20 +211,20 @@ export default function InquiryModal() {
                   </div>
 
                   <label>
-                    What are you looking to build? (optional)
+                    {copy.messageLabel}
                     <textarea
                       name="message"
                       rows={3}
                       value={form.message}
                       onChange={update('message')}
-                      placeholder="A quick note on your store and goals..."
+                      placeholder={copy.messagePlaceholder}
                     />
                   </label>
 
                   <input type="text" name="_gotcha" className="inquiry-form__honeypot" tabIndex="-1" autoComplete="off" />
 
                   <button type="submit" className="btn btn-primary btn-lg" disabled={status === 'submitting'}>
-                    {status === 'submitting' ? 'Sending...' : 'Send Inquiry'}
+                    {status === 'submitting' ? copy.sending : copy.send}
                   </button>
 
                   {status === 'error' && <p className="inquiry-form__error">{errorMessage}</p>}

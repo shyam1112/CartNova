@@ -1,17 +1,36 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useLocale } from '../i18n/LocaleContext'
 import logo from '../assets/logo-white.png'
+import LanguageToggle from './LanguageToggle'
 import './Navbar.css'
 
-const LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/services', label: 'Services' },
-  { to: '/portfolio', label: 'Portfolio' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
-]
+const LINKS = {
+  en: [
+    { to: '/', label: 'Home' },
+    { to: '/services', label: 'Services' },
+    { to: '/portfolio', label: 'Portfolio' },
+    { to: '/about', label: 'About' },
+    { to: '/contact', label: 'Contact' },
+  ],
+  no: [
+    { to: '/', label: 'Hjem' },
+    { to: '/services', label: 'Tjenester' },
+    { to: '/portfolio', label: 'Portefølje' },
+    { to: '/about', label: 'Om oss' },
+    { to: '/contact', label: 'Kontakt' },
+  ],
+}
+
+const COPY = {
+  en: { cta: 'Start a Project', toggleMenu: 'Toggle menu' },
+  no: { cta: 'Start et prosjekt', toggleMenu: 'Åpne meny' },
+}
 
 export default function Navbar() {
+  const { locale } = useLocale()
+  const links = LINKS[locale]
+  const copy = COPY[locale]
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -34,7 +53,7 @@ export default function Navbar() {
         </NavLink>
 
         <nav className="navbar__links navbar__links--desktop">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -47,13 +66,14 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
+          <LanguageToggle className="navbar__lang navbar__lang--desktop" />
           <NavLink to="/contact" className="btn btn-primary navbar__cta">
-            Start a Project
+            {copy.cta}
           </NavLink>
           <button
             type="button"
             className={`navbar__toggle ${open ? 'is-open' : ''}`}
-            aria-label="Toggle menu"
+            aria-label={copy.toggleMenu}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
           >
@@ -66,7 +86,7 @@ export default function Navbar() {
 
       {open && (
         <nav className="navbar__mobile">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -77,6 +97,7 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <LanguageToggle className="navbar__lang--mobile" />
         </nav>
       )}
     </header>

@@ -14,7 +14,7 @@ function setMetaTag(attr, key, content) {
   el.setAttribute('content', content)
 }
 
-export default function useSeo({ title, description, path = '/' }) {
+export default function useSeo({ title, description, path = '/', locale = 'en' }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE
     document.title = fullTitle
@@ -27,6 +27,7 @@ export default function useSeo({ title, description, path = '/' }) {
 
     setMetaTag('property', 'og:title', fullTitle)
     setMetaTag('name', 'twitter:title', fullTitle)
+    setMetaTag('property', 'og:locale', locale === 'no' ? 'nb_NO' : 'en_US')
 
     const url = `${SITE_URL}${path}`
     setMetaTag('property', 'og:url', url)
@@ -38,5 +39,5 @@ export default function useSeo({ title, description, path = '/' }) {
       document.head.appendChild(canonical)
     }
     canonical.setAttribute('href', url)
-  }, [title, description, path])
+  }, [title, description, path, locale])
 }
