@@ -1,10 +1,3 @@
-.text-green {
-  background: linear-gradient(135deg, var(--green-bright), var(--green-dim));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .hero {
   position: relative;
   padding: 120px 0 80px;
@@ -395,5 +388,50 @@
   .process-grid,
   .stats__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.growth {
+  background: var(--bg-alt);
+}
+
+.growth .section-head {
+  max-width: 760px;
+}
+
+.growth-card__outcome {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.growth-cta {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(74, 222, 109, 0.35);
+  background: linear-gradient(135deg, var(--green-tint), transparent);
+}
+
+.growth-cta h3 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.growth-cta p {
+  color: var(--text-dim);
+}
+
+@media (max-width: 720px) {
+  .growth-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
   }
 }

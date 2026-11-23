@@ -43,11 +43,11 @@
 .footer__logo {
   display: inline-flex;
   align-items: center;
-}
-
-.footer__logo-img {
-  height: 28px;
-  width: auto;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: -0.01em;
 }
 
 .footer__brand p {

@@ -332,3 +332,10 @@ ul {
     transition: none;
   }
 }
+
+.text-green {
+  background: linear-gradient(135deg, var(--green-bright), var(--green-dim));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

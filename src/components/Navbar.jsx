@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useLocale } from '../i18n/LocaleContext'
-import logo from '../assets/logo-white.png'
 import LanguageToggle from './LanguageToggle'
 import './Navbar.css'
 
@@ -49,7 +48,7 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <NavLink to="/" className="navbar__logo" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Cartnova" className="navbar__logo-img" />
+          Cart<span className="text-green">nova</span>
         </NavLink>
 
         <nav className="navbar__links navbar__links--desktop">

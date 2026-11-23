@@ -24,17 +24,11 @@
 .navbar__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 20px;
+  font-size: 24px;
   color: #fff;
   letter-spacing: -0.01em;
-}
-
-.navbar__logo-img {
-  height: 30px;
-  width: auto;
 }
 
 .navbar__links--desktop {

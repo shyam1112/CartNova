@@ -22,8 +22,3 @@ export const PROJECT_TYPES = {
     'Annet',
   ],
 }
-
-export const BUDGETS = {
-  en: ['Under $2,000', '$2,000 – $5,000', '$5,000 – $15,000', '$15,000+', 'Not sure yet'],
-  no: ['Under $2 000', '$2 000 – $5 000', '$5 000 – $15 000', '$15 000+', 'Ikke sikker ennå'],
-}

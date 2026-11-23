@@ -256,15 +256,15 @@ export const PROCESS = {
 
 export const STATS = {
   en: [
-    { value: '120+', label: 'Shopify projects delivered' },
-    { value: '98%', label: 'Client retention rate' },
-    { value: '35+', label: 'Custom apps built' },
+    { value: '15+', label: 'Shopify projects delivered' },
+    { value: '99%', label: 'Client retention rate' },
+    { value: '10+', label: 'Custom apps built' },
     { value: '4.9/5', label: 'Average client rating' },
   ],
   no: [
-    { value: '120+', label: 'Leverte Shopify-prosjekter' },
-    { value: '98%', label: 'Kundelojalitet' },
-    { value: '35+', label: 'Bygde skreddersydde apper' },
+    { value: '15+', label: 'Leverte Shopify-prosjekter' },
+    { value: '99%', label: 'Kundelojalitet' },
+    { value: '10+', label: 'Bygde skreddersydde apper' },
     { value: '4.9/5', label: 'Gjennomsnittlig kundevurdering' },
   ],
 }
@@ -506,5 +506,114 @@ export const PLATFORM_SPOTLIGHT = {
       'Dedikert utviklingsteam fra MVP til skalering',
     ],
     cta: 'Diskuter plattformideen din',
+  },
+}
+
+export const SALES_GROWTH = {
+  en: {
+    eyebrow: 'Grow your sales',
+    title: 'More traffic is expensive. More sales from the traffic you already have isn’t.',
+    subtitle:
+      'Most Shopify stores lose sales to slow pages, confusing navigation, and a clunky checkout. We find where your store is leaking revenue and fix it.',
+    levers: [
+      {
+        icon: '⚡',
+        title: 'Faster pages, fewer bounces',
+        description:
+          'We trim heavy apps, optimize images, and clean up theme code so shoppers see products instantly instead of leaving.',
+        outcome: 'More visitors stay and browse',
+      },
+      {
+        icon: '🎯',
+        title: 'Conversion-focused design',
+        description:
+          'Clear product pages, trust signals, and a frictionless path from landing page to cart, designed around how your customers actually shop.',
+        outcome: 'More visitors become buyers',
+      },
+      {
+        icon: '🛒',
+        title: 'Bigger orders',
+        description:
+          'Smart bundles, upsells, cross-sells, and free-shipping thresholds that feel helpful, not pushy.',
+        outcome: 'Higher average order value',
+      },
+      {
+        icon: '✅',
+        title: 'A checkout that closes',
+        description:
+          'Checkout extensions, express payments, and custom logic that remove the last-step doubts that cause abandoned carts.',
+        outcome: 'Fewer abandoned carts',
+      },
+      {
+        icon: '🔁',
+        title: 'Customers who come back',
+        description:
+          'Subscriptions, loyalty, and post-purchase flows that turn first-time buyers into repeat customers.',
+        outcome: 'More repeat revenue',
+      },
+      {
+        icon: '🔍',
+        title: 'Found on Google',
+        description:
+          'Technical SEO, structured data, and fast, crawlable collection pages that bring in shoppers already looking to buy.',
+        outcome: 'More organic traffic',
+      },
+    ],
+    ctaTitle: 'Find out where your store is losing sales',
+    ctaText: 'Get a free store audit with a prioritized list of fixes, ranked by revenue impact.',
+    cta: 'Get My Free Store Audit',
+  },
+  no: {
+    eyebrow: 'Øk salget ditt',
+    title: 'Mer trafikk koster dyrt. Mer salg fra trafikken du allerede har, gjør ikke det.',
+    subtitle:
+      'De fleste Shopify-butikker taper salg på grunn av trege sider, uoversiktlig navigasjon og en tungvint checkout. Vi finner hvor butikken din lekker inntekter og tetter hullene.',
+    levers: [
+      {
+        icon: '⚡',
+        title: 'Raskere sider, færre som forsvinner',
+        description:
+          'Vi rydder bort tunge apper, optimaliserer bilder og forbedrer temakoden slik at kundene ser produktene med en gang i stedet for å forlate siden.',
+        outcome: 'Flere besøkende blir værende',
+      },
+      {
+        icon: '🎯',
+        title: 'Design som konverterer',
+        description:
+          'Tydelige produktsider, tillitssignaler og en friksjonsfri vei fra landingsside til handlekurv, designet etter hvordan kundene dine faktisk handler.',
+        outcome: 'Flere besøkende blir kunder',
+      },
+      {
+        icon: '🛒',
+        title: 'Større ordre',
+        description:
+          'Smarte pakketilbud, mersalg, kryssalg og grenser for fri frakt som oppleves hjelpsomme, ikke påtrengende.',
+        outcome: 'Høyere gjennomsnittlig ordreverdi',
+      },
+      {
+        icon: '✅',
+        title: 'En checkout som fullfører kjøpet',
+        description:
+          'Checkout-utvidelser, ekspressbetaling og skreddersydd logikk som fjerner tvilen i siste steg som fører til forlatte handlekurver.',
+        outcome: 'Færre forlatte handlekurver',
+      },
+      {
+        icon: '🔁',
+        title: 'Kunder som kommer tilbake',
+        description:
+          'Abonnementer, lojalitetsprogrammer og oppfølging etter kjøp som gjør førstegangskunder til faste kunder.',
+        outcome: 'Mer gjentakende inntekt',
+      },
+      {
+        icon: '🔍',
+        title: 'Synlig på Google',
+        description:
+          'Teknisk SEO, strukturerte data og raske, indekserbare kategorisider som henter inn kunder som allerede er klare til å kjøpe.',
+        outcome: 'Mer organisk trafikk',
+      },
+    ],
+    ctaTitle: 'Finn ut hvor butikken din taper salg',
+    ctaText: 'Få en gratis butikkgjennomgang med en prioritert liste over forbedringer, rangert etter effekt på inntektene.',
+    cta: 'Få min gratis butikkgjennomgang',
   },
 }

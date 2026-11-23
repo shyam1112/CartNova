@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FAQS } from '../data/content'
-import { FORMSPREE_ENDPOINT, PROJECT_TYPES, BUDGETS } from '../data/config'
+import { FORMSPREE_ENDPOINT, PROJECT_TYPES } from '../data/config'
 import { useLocale } from '../i18n/LocaleContext'
 import useReveal from '../hooks/useReveal'
 import useSeo from '../hooks/useSeo'
@@ -32,7 +32,6 @@ const COPY = {
     companyLabel: 'Company (optional)',
     companyPlaceholder: 'Company name',
     projectTypeLabel: 'Project type',
-    budgetLabel: 'Budget',
     messageLabel: 'Project details',
     messagePlaceholder: 'Tell us about your store, timeline, and goals...',
     sending: 'Sending...',
@@ -66,7 +65,6 @@ const COPY = {
     companyLabel: 'Bedrift (valgfritt)',
     companyPlaceholder: 'Bedriftsnavn',
     projectTypeLabel: 'Prosjekttype',
-    budgetLabel: 'Budsjett',
     messageLabel: 'Prosjektdetaljer',
     messagePlaceholder: 'Fortell oss om butikken din, tidslinje og mål...',
     sending: 'Sender...',
@@ -81,7 +79,6 @@ export default function Contact() {
   const { locale } = useLocale()
   const copy = COPY[locale]
   const projectTypes = PROJECT_TYPES[locale]
-  const budgets = BUDGETS[locale]
   const faqs = FAQS[locale]
 
   useSeo({
@@ -96,7 +93,6 @@ export default function Contact() {
     email: '',
     company: '',
     projectType: projectTypes[0],
-    budget: budgets[0],
     message: '',
   }))
   const [status, setStatus] = useState('idle')
@@ -105,7 +101,7 @@ export default function Contact() {
   const [faqRef, faqVisible] = useReveal()
 
   useEffect(() => {
-    setForm((f) => ({ ...f, projectType: projectTypes[0], budget: budgets[0] }))
+    setForm((f) => ({ ...f, projectType: projectTypes[0] }))
   }, [locale])
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -123,7 +119,7 @@ export default function Contact() {
 
       if (res.ok) {
         setStatus('success')
-        setForm({ name: '', email: '', company: '', projectType: projectTypes[0], budget: budgets[0], message: '' })
+        setForm({ name: '', email: '', company: '', projectType: projectTypes[0], message: '' })
       } else {
         const data = await res.json().catch(() => null)
         const message = data?.errors?.map((err) => err.message).join(', ')
@@ -223,17 +219,6 @@ export default function Contact() {
                     </select>
                   </label>
                 </div>
-
-                <label>
-                  {copy.budgetLabel}
-                  <select name="budget" value={form.budget} onChange={update('budget')}>
-                    {budgets.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </label>
 
                 <label>
                   {copy.messageLabel}

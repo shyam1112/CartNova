@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useLocale } from '../i18n/LocaleContext'
-import logo from '../assets/logo-white.png'
 import './Footer.css'
 
 const SERVICE_LINKS = {
@@ -71,7 +70,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
-            <img src={logo} alt="Cartnova" className="footer__logo-img" />
+            Cart<span className="text-green">nova</span>
           </Link>
           <p>{copy.brandText}</p>
         </div>

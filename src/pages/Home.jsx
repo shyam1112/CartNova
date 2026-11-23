@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SERVICES, PROCESS, STATS, TESTIMONIALS, PORTFOLIO, PLATFORM_SPOTLIGHT } from '../data/content'
+import { SERVICES, PROCESS, STATS, TESTIMONIALS, PORTFOLIO, PLATFORM_SPOTLIGHT, SALES_GROWTH } from '../data/content'
 import { useLocale } from '../i18n/LocaleContext'
 import useReveal from '../hooks/useReveal'
 import useSeo from '../hooks/useSeo'
@@ -13,11 +13,11 @@ const COPY = {
     seoDescription:
       'Cartnova is a Shopify solutions agency — Shopify development, custom theme design, custom apps, Shopify Plus, checkout extensions, supplier database integrations, and store migrations.',
     eyebrow: 'Shopify Solutions Partner',
-    titlePre: 'Shopify stores engineered to ',
-    titleHighlight: 'convert',
-    titlePost: ', scale, and stay online.',
+    titlePre: "We don't just build Shopify stores. We ",
+    titleHighlight: 'grow your business',
+    titlePost: '.',
     subtitle:
-      "Cartnova designs and builds Shopify storefronts, custom apps, and Shopify Plus solutions for merchants who've outgrown templates and off-the-shelf plugins.",
+      "Cartnova designs and builds Shopify storefronts, custom apps, and Shopify Plus solutions that turn more visitors into customers and bring in more sales, month after month.",
     ctaPrimary: 'Get a Free Consultation',
     ctaGhost: 'View Our Work',
     builtWith: 'Built with',
@@ -40,11 +40,11 @@ const COPY = {
     seoDescription:
       'Cartnova er et Shopify-byrå — Shopify-utvikling, skreddersydd temadesign, egne apper, Shopify Plus, checkout-utvidelser, leverandørdatabaser og butikkmigreringer.',
     eyebrow: 'Shopify-samarbeidspartner',
-    titlePre: 'Shopify-butikker bygget for å ',
-    titleHighlight: 'konvertere',
-    titlePost: ', skalere og holde seg oppe.',
+    titlePre: 'Vi bygger ikke bare Shopify-butikker. Vi ',
+    titleHighlight: 'får bedriften din til å vokse',
+    titlePost: '.',
     subtitle:
-      'Cartnova designer og bygger Shopify-nettbutikker, skreddersydde apper og Shopify Plus-løsninger for forhandlere som har vokst fra maler og ferdige plugins.',
+      'Cartnova designer og bygger Shopify-nettbutikker, skreddersydde apper og Shopify Plus-løsninger som gjør flere besøkende til kunder og gir mer salg, måned etter måned.',
     ctaPrimary: 'Få en gratis konsultasjon',
     ctaGhost: 'Se arbeidet vårt',
     builtWith: 'Bygget med',
@@ -74,6 +74,7 @@ export default function Home() {
   const testimonials = TESTIMONIALS[locale]
   const portfolio = PORTFOLIO[locale]
   const platform = PLATFORM_SPOTLIGHT[locale]
+  const growth = SALES_GROWTH[locale]
 
   useSeo({
     description: copy.seoDescription,
@@ -82,6 +83,7 @@ export default function Home() {
   })
   const [statsRef, statsVisible] = useReveal()
   const [servicesRef, servicesVisible] = useReveal()
+  const [growthRef, growthVisible] = useReveal()
   const [platformRef, platformVisible] = useReveal()
   const [processRef, processVisible] = useReveal()
   const [portfolioRef, portfolioVisible] = useReveal()
@@ -151,6 +153,35 @@ export default function Home() {
           <div className="services-cta">
             <Link to="/services" className="btn btn-ghost">
               {copy.servicesLink}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section ref={growthRef} className={`section growth reveal ${growthVisible ? 'reveal-visible' : ''}`}>
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">{growth.eyebrow}</span>
+            <h2>{growth.title}</h2>
+            <p>{growth.subtitle}</p>
+          </div>
+          <div className={`services-grid stagger ${growthVisible ? 'reveal-visible' : ''}`}>
+            {growth.levers.map((l) => (
+              <div key={l.title} className="service-card card growth-card">
+                <div className="service-card__icon">{l.icon}</div>
+                <h3>{l.title}</h3>
+                <p>{l.description}</p>
+                <span className="growth-card__outcome">↗ {l.outcome}</span>
+              </div>
+            ))}
+          </div>
+          <div className="growth-cta">
+            <div>
+              <h3>{growth.ctaTitle}</h3>
+              <p>{growth.ctaText}</p>
+            </div>
+            <Link to="/contact" className="btn btn-primary btn-lg">
+              {growth.cta}
             </Link>
           </div>
         </div>
