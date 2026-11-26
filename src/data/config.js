@@ -10,6 +10,8 @@ export const PROJECT_TYPES = {
     'Shopify Plus / Supplier Database',
     'Checkout Extension',
     'Store Migration',
+    'SEO & Product Data',
+    'Ads & Marketing',
     'Other',
   ],
   no: [
@@ -19,6 +21,8 @@ export const PROJECT_TYPES = {
     'Shopify Plus / leverandørdatabase',
     'Checkout-utvidelse',
     'Butikkmigrering',
+    'SEO og produktdata',
+    'Annonser og markedsføring',
     'Annet',
   ],
 }

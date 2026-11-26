@@ -96,6 +96,30 @@ export const SERVICES = {
         'Monthly performance & health reports',
       ],
     },
+    {
+      slug: 'seo-product-data',
+      icon: '📈',
+      title: 'Product Data & SEO',
+      summary: 'Product and collection content that helps shoppers decide and helps Google find you.',
+      details: [
+        'Product titles, descriptions, specs & image alt text written to sell',
+        'Collection structure, filters & collection page content',
+        'Keyword research, on-page SEO & structured data',
+        'Technical SEO: speed, redirects, sitemaps & Search Console',
+      ],
+    },
+    {
+      slug: 'ads-marketing',
+      icon: '📣',
+      title: 'Ads & Marketing',
+      summary: 'Our marketing team brings the right customers to your store and turns them into repeat buyers.',
+      details: [
+        'Google Shopping & Search ads, Meta (Facebook & Instagram) ads',
+        'Product feed setup for Google Merchant Center & Meta catalog',
+        'Email & SMS flows: welcome, abandoned cart, post-purchase',
+        'Monthly reporting on traffic, sales & return on ad spend',
+      ],
+    },
   ],
   no: [
     {
@@ -192,6 +216,30 @@ export const SERVICES = {
         'Trygg håndtering av oppgraderinger av tema og apper',
         'Prioriterte feilrettinger med rask responstid',
         'Månedlige rapporter om ytelse og driftsstatus',
+      ],
+    },
+    {
+      slug: 'seo-product-data',
+      icon: '📈',
+      title: 'Produktdata og SEO',
+      summary: 'Produkt- og kategoriinnhold som hjelper kundene å bestemme seg, og som hjelper Google å finne deg.',
+      details: [
+        'Produkttitler, beskrivelser, spesifikasjoner og alt-tekst skrevet for å selge',
+        'Kategoristruktur, filtre og innhold på kategorisider',
+        'Søkeordsanalyse, on-page SEO og strukturerte data',
+        'Teknisk SEO: hastighet, videresendinger, nettstedskart og Search Console',
+      ],
+    },
+    {
+      slug: 'ads-marketing',
+      icon: '📣',
+      title: 'Annonser og markedsføring',
+      summary: 'Markedsføringsteamet vårt bringer de riktige kundene til butikken din og gjør dem til faste kunder.',
+      details: [
+        'Google Shopping- og søkeannonser, Meta-annonser (Facebook og Instagram)',
+        'Oppsett av produktfeed for Google Merchant Center og Meta-katalog',
+        'E-post og SMS-flyter: velkomst, forlatt handlekurv, etter kjøp',
+        'Månedlig rapport om trafikk, salg og avkastning på annonsekroner',
       ],
     },
   ],
@@ -615,5 +663,66 @@ export const SALES_GROWTH = {
     ctaTitle: 'Finn ut hvor butikken din taper salg',
     ctaText: 'Få en gratis butikkgjennomgang med en prioritert liste over forbedringer, rangert etter effekt på inntektene.',
     cta: 'Få min gratis butikkgjennomgang',
+  },
+}
+
+export const TEAMS = {
+  en: {
+    eyebrow: 'Build it. Grow it.',
+    title: 'A Shopify dev team and a marketing team, working together to boost your sales',
+    subtitle:
+      'Launching your store is only the start. To sell, you need strong product and collection data, SEO that gets you found, and ads that reach the right customers. We do all of it, so you deal with one team from day one to steady growth.',
+    teams: [
+      {
+        icon: '⚙️',
+        name: 'Shopify development team',
+        text: 'Builds a fast, reliable store that converts.',
+        points: ['Store setup, custom themes & apps', 'Speed & checkout optimization', 'Migrations & integrations'],
+      },
+      {
+        icon: '📣',
+        name: 'Marketing team',
+        text: 'Brings shoppers to your store and turns them into buyers.',
+        points: ['Product & collection data', 'SEO & Google Shopping', 'Google & Meta ads, email marketing'],
+      },
+    ],
+    journeyTitle: 'From creating your store to growing it',
+    journey: [
+      { title: 'Build', text: 'A fast, conversion-ready Shopify store' },
+      { title: 'Optimize data', text: 'Product & collection content that sells' },
+      { title: 'Get found', text: 'SEO that ranks you on Google' },
+      { title: 'Reach', text: 'Ads that bring the right customers' },
+      { title: 'Grow', text: 'Measure, improve & scale your sales' },
+    ],
+    cta: 'Talk to Both Teams',
+  },
+  no: {
+    eyebrow: 'Bygg den. Få den til å vokse.',
+    title: 'Et Shopify-utviklingsteam og et markedsføringsteam som jobber sammen for å øke salget ditt',
+    subtitle:
+      'Å lansere butikken er bare starten. For å selge trenger du gode produkt- og kategoridata, SEO som gjør at du blir funnet, og annonser som når de riktige kundene. Vi gjør alt, så du har ett team fra første dag til jevn vekst.',
+    teams: [
+      {
+        icon: '⚙️',
+        name: 'Shopify-utviklingsteam',
+        text: 'Bygger en rask og stabil butikk som konverterer.',
+        points: ['Butikkoppsett, egne temaer og apper', 'Hastighet og optimalisering av kassen', 'Migreringer og integrasjoner'],
+      },
+      {
+        icon: '📣',
+        name: 'Markedsføringsteam',
+        text: 'Bringer kunder til butikken din og gjør dem til kjøpere.',
+        points: ['Produkt- og kategoridata', 'SEO og Google Shopping', 'Google- og Meta-annonser, e-postmarkedsføring'],
+      },
+    ],
+    journeyTitle: 'Fra å bygge butikken til å få den til å vokse',
+    journey: [
+      { title: 'Bygg', text: 'En rask Shopify-butikk klar til å selge' },
+      { title: 'Optimaliser data', text: 'Produkt- og kategoriinnhold som selger' },
+      { title: 'Bli funnet', text: 'SEO som gir deg plass på Google' },
+      { title: 'Nå ut', text: 'Annonser som bringer de riktige kundene' },
+      { title: 'Voks', text: 'Mål, forbedre og skaler salget' },
+    ],
+    cta: 'Snakk med begge teamene',
   },
 }

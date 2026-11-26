@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SERVICES, PROCESS, STATS, TESTIMONIALS, PORTFOLIO, PLATFORM_SPOTLIGHT, SALES_GROWTH } from '../data/content'
+import { SERVICES, PROCESS, STATS, TESTIMONIALS, PORTFOLIO, PLATFORM_SPOTLIGHT, SALES_GROWTH, TEAMS } from '../data/content'
 import { useLocale } from '../i18n/LocaleContext'
 import useReveal from '../hooks/useReveal'
 import useSeo from '../hooks/useSeo'
@@ -75,6 +75,7 @@ export default function Home() {
   const portfolio = PORTFOLIO[locale]
   const platform = PLATFORM_SPOTLIGHT[locale]
   const growth = SALES_GROWTH[locale]
+  const teams = TEAMS[locale]
 
   useSeo({
     description: copy.seoDescription,
@@ -84,6 +85,7 @@ export default function Home() {
   const [statsRef, statsVisible] = useReveal()
   const [servicesRef, servicesVisible] = useReveal()
   const [growthRef, growthVisible] = useReveal()
+  const [teamsRef, teamsVisible] = useReveal()
   const [platformRef, platformVisible] = useReveal()
   const [processRef, processVisible] = useReveal()
   const [portfolioRef, portfolioVisible] = useReveal()
@@ -182,6 +184,48 @@ export default function Home() {
             </div>
             <Link to="/contact" className="btn btn-primary btn-lg">
               {growth.cta}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section ref={teamsRef} className={`section teams reveal ${teamsVisible ? 'reveal-visible' : ''}`}>
+        <div className="container">
+          <div className="section-head teams__head">
+            <span className="eyebrow">{teams.eyebrow}</span>
+            <h2>{teams.title}</h2>
+            <p>{teams.subtitle}</p>
+          </div>
+          <div className={`teams__grid stagger ${teamsVisible ? 'reveal-visible' : ''}`}>
+            {teams.teams.map((t) => (
+              <div key={t.name} className="crew-card card">
+                <div className="service-card__icon">{t.icon}</div>
+                <h3>{t.name}</h3>
+                <p>{t.text}</p>
+                <ul>
+                  {t.points.map((pt) => (
+                    <li key={pt}>
+                      <span className="service-row__check">✓</span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <h3 className="journey__title">{teams.journeyTitle}</h3>
+          <ol className="journey">
+            {teams.journey.map((j, i) => (
+              <li key={j.title} className="journey__step">
+                <span className="journey__num">{i + 1}</span>
+                <strong>{j.title}</strong>
+                <span>{j.text}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="services-cta">
+            <Link to="/contact" className="btn btn-primary btn-lg">
+              {teams.cta}
             </Link>
           </div>
         </div>

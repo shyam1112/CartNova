@@ -3,7 +3,7 @@ import { useLocale } from '../i18n/LocaleContext'
 import './Footer.css'
 
 const SERVICE_LINKS = {
-  en: ['Shopify Development', 'Theme Design', 'Custom Apps', 'Shopify Plus', 'Checkout Extensions', 'Store Migration'],
+  en: ['Shopify Development', 'Theme Design', 'Custom Apps', 'Shopify Plus', 'Checkout Extensions', 'Store Migration', 'SEO & Marketing'],
   no: [
     'Shopify-utvikling',
     'Temadesign',
@@ -11,6 +11,7 @@ const SERVICE_LINKS = {
     'Shopify Plus',
     'Checkout-utvidelser',
     'Butikkmigrering',
+    'SEO og markedsføring',
   ],
 }
 
